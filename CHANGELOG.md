@@ -5,6 +5,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-10
+
+### Added
+- New logo, used for the app icon, the window, the tray icon and the sidebar.
+- README: a link bar under the badges, plus Roadmap, FAQ and Feedback sections.
+
 ## [1.0.0] - 2026-12-10
 
 ### Added
@@ -20,5 +26,6 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Jira Cloud integration: one issue per task, assigned to the matching user, with a fallback when the project doesn't accept some fields.
 - System tray app that can start with Windows, runs as a single instance, and has light and dark themes.
 
-[Unreleased]: https://github.com/UsmanKhalid5423/MeetingTasks/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/UsmanKhalid5423/MeetingTasks/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/UsmanKhalid5423/MeetingTasks/releases/tag/v1.0.1
 [1.0.0]: https://github.com/UsmanKhalid5423/MeetingTasks/releases/tag/v1.0.0

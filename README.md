@@ -251,7 +251,7 @@ click **Test Jira connection**.
 | [`AppForm.cs`](AppForm.cs) | The window, tray icon, global hotkey, start-with-Windows, and WebView2 host for the UI. |
 | [`Bridge.cs`](Bridge.cs) | Message bridge between the web UI and C#: state, tasks, recordings, settings and Jira. |
 | [`wwwroot/`](wwwroot) | The UI (HTML, CSS and vanilla JS), served from a virtual host inside WebView2. |
-| [`MeetingDetector.cs`](MeetingDetector.cs) | Detects meetings by watching which apps use the microphone, the same data Windows uses for the taskbar mic icon. |
+| [`MeetingDetector.cs`](MeetingDetector.cs) | Detects meetings by asking the Windows audio engine which apps have the microphone open, with the privacy log behind the taskbar mic icon as a backup. |
 | [`Recorder.cs`](Recorder.cs) | Records the microphone and system audio (WASAPI loopback) to two WAV tracks with NAudio. |
 | [`Transcriber.cs`](Transcriber.cs) | Local Whisper transcription with Whisper.net: downloads the model and merges the two tracks into a labeled transcript. |
 | [`RecordingService.cs`](RecordingService.cs) | The pipeline: record → transcribe → extract, with progress, retry and recovery after a crash. |

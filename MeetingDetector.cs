@@ -1,17 +1,19 @@
 using Microsoft.Win32;
+using NAudio.CoreAudioApi;
+using NAudio.CoreAudioApi.Interfaces;
 
 namespace MeetingTasks;
 
 /// <summary>
-/// Notices when a meeting starts or ends by watching which apps use the microphone. Windows records this in
-/// CapabilityAccessManager (the same data behind the microphone icon in the taskbar): an app whose
-/// LastUsedTimeStop is 0 is using the mic right now. Works for desktop apps and for meetings in a browser.
+/// Notices when a meeting starts or ends by watching which apps are using the microphone, every 3 seconds.
+/// Works for desktop meeting apps and for meetings in a browser.
 /// </summary>
 public sealed class MeetingDetector : IDisposable
 {
     private const string MicKey = @"Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\microphone";
     private readonly System.Windows.Forms.Timer _timer = new() { Interval = 3000 };
     private int _missedPolls;
+    private bool _polling;
 
     /// <summary>The meeting app using the microphone right now, or null.</summary>
     public string? ActiveApp { get; private set; }
@@ -36,7 +38,18 @@ public sealed class MeetingDetector : IDisposable
 
     private void Poll()
     {
-        var app = FindMeetingApp();
+        if (_polling) return;
+        _polling = true;
+        // Audio sessions are COM objects: read them off the UI thread, then raise the events back on it.
+        Task.Run(FindMeetingApp).ContinueWith(t =>
+        {
+            _polling = false;
+            Update(t.IsCompletedSuccessfully ? t.Result : null);
+        }, TaskScheduler.FromCurrentSynchronizationContext());
+    }
+
+    private void Update(string? app)
+    {
         if (app is not null)
         {
             _missedPolls = 0;
@@ -47,8 +60,8 @@ public sealed class MeetingDetector : IDisposable
             }
             return;
         }
-        // Wait for two quiet polls (~6 s) so a muted mic toggle doesn't end the meeting.
-        if (ActiveApp is not null && ++_missedPolls >= 2)
+        // Wait for a few quiet polls (~9 s) so a short mic toggle doesn't end the meeting.
+        if (ActiveApp is not null && ++_missedPolls >= 3)
         {
             var ended = ActiveApp;
             ActiveApp = null;
@@ -56,7 +69,53 @@ public sealed class MeetingDetector : IDisposable
         }
     }
 
-    public static string? FindMeetingApp()
+    /// <summary>The meeting app using the microphone right now, or null.</summary>
+    public static string? FindMeetingApp() => FromAudioSessions() ?? FromPrivacyRegistry();
+
+    /// <summary>
+    /// Main check: the apps with an active capture session on any microphone, straight from the Windows audio engine.
+    /// This works on every Windows build, including ones that no longer update the privacy registry below.
+    /// </summary>
+    private static string? FromAudioSessions()
+    {
+        try
+        {
+            using var devices = new MMDeviceEnumerator();
+            foreach (var device in devices.EnumerateAudioEndPoints(DataFlow.Capture, DeviceState.Active))
+            {
+                using (device)
+                {
+                    var sessions = device.AudioSessionManager.Sessions;
+                    for (var i = 0; i < sessions.Count; i++)
+                    {
+                        using var s = sessions[i];
+                        if (s.IsSystemSoundsSession || s.State != AudioSessionState.AudioSessionStateActive) continue;
+                        if (s.GetProcessID == (uint)Environment.ProcessId) continue; // our own recording
+                        if (Recognize(ExePath(s)) is { } app) return app;
+                    }
+                }
+            }
+        }
+        catch (Exception e) when (e is System.Runtime.InteropServices.COMException or InvalidCastException or UnauthorizedAccessException) { }
+        return null;
+    }
+
+    /// <summary>The exe path inside a session id such as "{…}|\Device\…\ms-teams.exe%b{…}", or the process name.</summary>
+    private static string ExePath(AudioSessionControl s)
+    {
+        var id = s.GetSessionIdentifier ?? "";
+        var start = id.IndexOf('|');
+        var end = id.IndexOf("%b", StringComparison.Ordinal);
+        if (start >= 0 && end > start) return id[(start + 1)..end];
+        try { return System.Diagnostics.Process.GetProcessById((int)s.GetProcessID).ProcessName + ".exe"; }
+        catch (ArgumentException) { return ""; }
+    }
+
+    /// <summary>
+    /// Backup check: Windows' microphone privacy log (CapabilityAccessManager, the data behind the taskbar mic icon).
+    /// An app whose LastUsedTimeStop is 0 is using the mic right now.
+    /// </summary>
+    private static string? FromPrivacyRegistry()
     {
         try
         {

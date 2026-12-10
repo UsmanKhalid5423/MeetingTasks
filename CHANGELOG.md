@@ -5,6 +5,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-10
+
+### Fixed
+- Meeting detection didn't notice meetings on some Windows builds, because Windows stopped updating the microphone privacy log it relied on. It now asks the Windows audio engine which apps have the microphone open, and keeps the privacy log as a backup.
+
 ## [1.0.1] - 2026-12-10
 
 ### Added
@@ -26,6 +31,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Jira Cloud integration: one issue per task, assigned to the matching user, with a fallback when the project doesn't accept some fields.
 - System tray app that can start with Windows, runs as a single instance, and has light and dark themes.
 
-[Unreleased]: https://github.com/UsmanKhalid5423/MeetingTasks/compare/v1.0.1...HEAD
+[Unreleased]: https://github.com/UsmanKhalid5423/MeetingTasks/compare/v1.0.2...HEAD
+[1.0.2]: https://github.com/UsmanKhalid5423/MeetingTasks/releases/tag/v1.0.2
 [1.0.1]: https://github.com/UsmanKhalid5423/MeetingTasks/releases/tag/v1.0.1
 [1.0.0]: https://github.com/UsmanKhalid5423/MeetingTasks/releases/tag/v1.0.0

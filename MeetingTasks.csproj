@@ -16,6 +16,7 @@
     <Authors>Usman Khalid</Authors>
     <Copyright>Copyright (c) 2026 Usman Khalid</Copyright>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <ApplicationIcon>app.ico</ApplicationIcon>
     <RepositoryUrl>https://github.com/UsmanKhalid5423/MeetingTasks</RepositoryUrl>
   </PropertyGroup>
 
@@ -29,6 +30,7 @@
 
   <ItemGroup>
     <None Include="wwwroot\**" CopyToOutputDirectory="PreserveNewest" />
+    <EmbeddedResource Include="app.ico" LogicalName="app.ico" />
   </ItemGroup>
 
 </Project>

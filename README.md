@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="docs/logo.svg" alt="Meeting Tasks logo" width="112">
+
 # Meeting Tasks
 
 **Turn meetings into tasks with owners and due dates, automatically.**
@@ -13,6 +15,17 @@ commitment: who promised what, and by when. The tasks go to a built-in task trac
 ![Whisper](https://img.shields.io/badge/Speech--to--text-Whisper%20(local)-111111)
 [![Build](https://github.com/UsmanKhalid5423/MeetingTasks/actions/workflows/build.yml/badge.svg)](https://github.com/UsmanKhalid5423/MeetingTasks/actions/workflows/build.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
+<p>
+  <a href="#download">Download</a> ·
+  <a href="#features">Features</a> ·
+  <a href="#ai-engine">Engines</a> ·
+  <a href="#privacy">Privacy</a> ·
+  <a href="#roadmap">Roadmap</a> ·
+  <a href="#faq">FAQ</a> ·
+  <a href="#build-from-source">Build</a> ·
+  <a href="#feedback">Feedback</a>
+</p>
 
 ![Demo: paste a transcript, extract tasks with AI, send them to the tracker](docs/demo.gif)
 
@@ -144,7 +157,7 @@ It's self-contained, so you don't need .NET installed. You also need an AI: an A
   - [Ollama](https://ollama.com) with any model (fully offline), or
   - an API key for Claude, OpenAI or Gemini, or any OpenAI-compatible server
 
-### Run from source
+### Build from source
 
 ```powershell
 git clone https://github.com/UsmanKhalid5423/MeetingTasks.git
@@ -266,6 +279,57 @@ and plain `HttpClient` for Ollama, OpenAI and Gemini.
 | The first transcription is slow | The Whisper model downloads once, the first time. After that, use `base` for speed or `small` for accuracy. |
 | A recording shows "Interrupted" | The app closed while it was processing. Click **Retry** on the recording. |
 | Jira issues have no assignee | The owner's name didn't match a Jira user, or the project doesn't allow setting an assignee. The details are written into the description instead. |
+
+## Roadmap
+
+Done:
+
+- [x] Record any meeting app (mic and system audio), with automatic meeting detection
+- [x] Local Whisper transcription with automatic language detection
+- [x] Any AI: installed apps (Claude Code, Codex CLI, Gemini CLI), Ollama, or an API key
+- [x] Task tracker with timers, calendar, activity log and Jira export
+
+Planned:
+
+- [ ] Every Whisper language in the language list
+- [ ] A "Tasks language" setting, so tasks come out in your language whatever language the meeting was in
+- [ ] Optional cloud transcription (Gemini or OpenAI) for people who prefer accuracy over keeping audio local
+- [ ] Speaker names instead of "You" and "Others"
+- [ ] More places to send tasks
+
+Have an idea? [Suggest a feature](https://github.com/UsmanKhalid5423/MeetingTasks/issues/new?template=feature_request.yml).
+
+## FAQ
+
+**Does my meeting audio leave my PC?**
+No. Whisper transcribes on your PC. Only the transcript text goes to the AI you pick, and with Ollama even that stays local.
+
+**Does a bot join my call?**
+No. The app records your own microphone and your PC's speaker output, so nobody else in the meeting sees anything new. Tell the other people that you're recording.
+
+**Does Claude (or ChatGPT, or Gemini) do the transcription?**
+No. Whisper turns speech into text. The AI only reads that text and finds the tasks.
+
+**Which languages does it understand?**
+Whisper detects the language by itself and handles mixed languages reasonably well. For better accuracy, pick the `small`, `medium` or `turbo` speech model.
+
+**Do I need an API key?**
+No. If Claude Code, Codex CLI or Gemini CLI is installed and signed in, the app uses it. Ollama needs no account at all.
+
+**Does it work offline?**
+Yes, with Ollama. Only the first download of the Whisper model needs the internet.
+
+**Is it free?**
+Yes, and open source under the MIT license. If you use an API key, the provider charges you for what you use.
+
+**Mac or Linux?**
+Not yet. It's a Windows app (WASAPI audio and WebView2).
+
+## Feedback
+
+- Found a bug? [Report it](https://github.com/UsmanKhalid5423/MeetingTasks/issues/new?template=bug_report.yml) and include the AI engine and Windows version.
+- Want something added? [Suggest a feature](https://github.com/UsmanKhalid5423/MeetingTasks/issues/new?template=feature_request.yml).
+- Like it? A ⭐ on the repo helps other people find it.
 
 ## Contributing
 

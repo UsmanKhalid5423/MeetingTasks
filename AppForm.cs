@@ -338,22 +338,14 @@ public sealed class AppForm : Form
     /// <summary>Draws the tray icon: a purple tile with a check mark, plus a red dot while recording.</summary>
     private static Icon MakeIcon(bool recording)
     {
-        using var bmp = new Bitmap(32, 32);
+        // The logo (app.ico, embedded); while recording, a red dot is drawn on its corner.
+        using var stream = typeof(AppForm).Assembly.GetManifestResourceStream("app.ico")!;
+        using var logo = new Icon(stream, 32, 32);
+        if (!recording) return (Icon)logo.Clone();
+        using var bmp = logo.ToBitmap();
         using (var g = Graphics.FromImage(bmp))
         {
             g.SmoothingMode = SmoothingMode.AntiAlias;
-            using var path = new GraphicsPath();
-            const int r = 9;
-            path.AddArc(1, 1, r * 2, r * 2, 180, 90);
-            path.AddArc(31 - r * 2, 1, r * 2, r * 2, 270, 90);
-            path.AddArc(31 - r * 2, 31 - r * 2, r * 2, r * 2, 0, 90);
-            path.AddArc(1, 31 - r * 2, r * 2, r * 2, 90, 90);
-            path.CloseFigure();
-            using var fill = new LinearGradientBrush(new Rectangle(0, 0, 32, 32), Color.FromArgb(109, 109, 250), Color.FromArgb(155, 92, 246), 45f);
-            g.FillPath(fill, path);
-            using var pen = new Pen(Color.White, 3.2f) { StartCap = LineCap.Round, EndCap = LineCap.Round, LineJoin = LineJoin.Round };
-            g.DrawLines(pen, [new PointF(9, 16.5f), new PointF(14, 21.5f), new PointF(23.5f, 11)]);
-            if (recording)
             {
                 g.FillEllipse(Brushes.White, 17, 17, 15, 15);
                 using var red = new SolidBrush(Color.FromArgb(230, 40, 40));

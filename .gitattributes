@@ -1,0 +1,18 @@
+# Normalize text files to LF in the repo; Git checks them out with your platform's line endings.
+* text=auto
+
+*.cs     text diff=csharp
+*.csproj text
+*.sln    text eol=crlf
+
+# Binary files
+*.png binary
+*.jpg binary
+*.gif binary
+*.ico binary
+*.mp4 binary
+*.wav binary
+*.bin binary
+
+# Git hooks must keep LF line endings to run.
+.githooks/* text eol=lf

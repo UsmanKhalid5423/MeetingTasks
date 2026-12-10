@@ -1,0 +1,19 @@
+#!/bin/sh
+# Removes AI attribution from commit messages, so AI tools never show up as co-authors or contributors.
+# Works for any assistant that adds a trailer: Claude, GitHub Copilot, ChatGPT/Codex, Gemini, Cursor, Aider, Devin and others.
+# Enable it once per clone with:  git config core.hooksPath .githooks
+
+msg="$1"
+tmp="$msg.tmp"
+
+ai='(claude|anthropic|copilot|openai|chatgpt|codex|(^|[^a-z])gpt|gemini|google-labs|bard|cursor|aider|devin|codeium|windsurf|tabnine|codewhisperer|amazon q|jules|cody|sourcegraph|replit|bolt|lovable|v0|qwen|deepseek|mistral|llama)'
+
+# 1. Trailers such as "Co-Authored-By: Claude <noreply@anthropic.com>" that name an AI tool.
+# 2. "Generated with ..." / "Created by ..." lines that name an AI tool (with or without an emoji in front).
+grep -viE "^[[:space:]]*(co-authored-by|assisted-by|generated-by|signed-off-by|helped-by|ai-assistant)[[:space:]]*:.*$ai" "$msg" \
+  | grep -viE "^[^a-z0-9]*(generated|created|written|made|built|co-authored)[[:space:]]+(with|by|using)[[:space:]].*$ai" \
+  > "$tmp"
+
+# Drop trailing blank lines left behind by the removed lines.
+awk '{ lines[NR] = $0 } END { n = NR; while (n > 0 && lines[n] ~ /^[[:space:]]*$/) n--; for (i = 1; i <= n; i++) print lines[i] }' "$tmp" > "$msg"
+rm -f "$tmp"

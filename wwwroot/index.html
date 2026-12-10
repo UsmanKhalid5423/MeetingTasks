@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:">
+  <title>Meeting Tasks</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        </div>
+        <div>
+          <div class="brand-name">Meeting Tasks</div>
+          <div class="brand-sub">Meetings to actions</div>
+        </div>
+      </div>
+      <nav id="nav"></nav>
+      <div class="sidebar-foot">
+        <div id="recWidget"></div>
+        <div id="timerWidget"></div>
+        <div id="engineBadge"></div>
+      </div>
+    </aside>
+    <main class="main">
+      <div id="page" class="page"></div>
+    </main>
+  </div>
+  <div id="modalRoot"></div>
+  <div id="toasts" class="toasts"></div>
+  <datalist id="owners"></datalist>
+  <script src="app.js"></script>
+</body>
+</html>

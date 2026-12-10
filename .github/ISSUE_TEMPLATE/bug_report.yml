@@ -1,0 +1,55 @@
+name: Bug report
+description: Something doesn't work as expected
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open New meeting
+        2. Open samples/sprint-sync.txt
+        3. Click Extract tasks
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Recording / meeting detection
+        - Transcription (Whisper)
+        - Task extraction (AI)
+        - Task board / timers / calendar
+        - Jira
+        - Settings / tray / startup
+        - Other
+  - type: dropdown
+    id: engine
+    attributes:
+      label: AI engine
+      options:
+        - Claude Code
+        - Codex CLI
+        - Gemini CLI
+        - Ollama
+        - Claude API
+        - OpenAI API
+        - Gemini API
+        - OpenAI-compatible server
+        - Not relevant
+  - type: input
+    id: version
+    attributes:
+      label: App version and Windows version
+      placeholder: 1.0.0 on Windows 11 24H2
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error message or screenshot
+      description: Please remove meeting content, names, API keys and Jira tokens before posting.

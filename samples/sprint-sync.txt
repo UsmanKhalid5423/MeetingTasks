@@ -1,0 +1,7 @@
+Sara: Okay, quick sync. Acme asked for the revised pricing tiers. I'll send those over by Friday.
+Usman: Great. On my side, the login bug on Android is still open. I'll fix it before the release on the 15th, it's blocking QA.
+Ali: Can someone update the onboarding docs? They still show the old dashboard.
+Sara: Ali, can you take that? No rush, sometime next week is fine.
+Ali: Sure, I'll do it.
+Usman: We also talked about maybe trying a dark theme. Let's park that for now.
+Sara: Agreed. And we need a decision on the hosting provider by the end of the month. I'll book a meeting with finance for that.
